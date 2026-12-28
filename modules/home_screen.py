@@ -5,6 +5,7 @@ import os
 
 from utils.image_utils import read_img,resize_img,img_to_ascii,pixel_to_char,get_img_from_url
 from utils.os_utils import clear_screen
+from utils.video_utils import is_playable_video
 
 class HomeScreen:
     def __init__(self):
@@ -72,8 +73,19 @@ class HomeScreen:
                 video_path=self.console.input("Enter video path(preferably mp4 format) ")
                 if os.path.exists(video_path):
                     if video_path.endswith(".mp4"):
-                        video_exists=True
-                        video_player.video_path=video_path
+                        if is_playable_video(video_path):
+                            video_exists=True
+                            video_player.video_path=video_path
+                        else:
+                            clear_screen()
+                            self.console.print(self.logo,justify="center")
+                            slogan=rich.text.Text("Reimagining Video: ASCII Art in Your Terminal")
+                            slogan.stylize("rgb(185,105,209)")
+                            self.console.print("\n")
+                            self.console.print(slogan,justify="center")
+                            self.console.print("\n")
+                            self.console.print("\n")
+                            self.console.print("This file could not be read as a video. Please try another file.")
                     else:
                         clear_screen()
                         self.console.print(self.logo,justify="center")
