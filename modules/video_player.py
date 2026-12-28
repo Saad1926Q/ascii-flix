@@ -35,6 +35,11 @@ class VideoPlayer():
             last_window_size=None
 
             while True:
+                #Skip the frames whose time has already passed, so the picture keeps up with the sound
+                late_frames=int((time.time()-start_time)/delay)-frames
+                while late_frames>0 and video.grab():
+                    frames+=1
+                    late_frames-=1
                 ret,frame=video.read()
                 window_height, window_width = stdscr.getmaxyx()
                 if ret==True:
