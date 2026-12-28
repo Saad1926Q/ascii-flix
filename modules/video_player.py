@@ -32,6 +32,7 @@ class VideoPlayer():
             fps=0
             target_fps=video.get(cv2.CAP_PROP_FPS)
             delay=1/target_fps
+            last_window_size=None
 
             while True:
                 ret,frame=video.read()
@@ -41,7 +42,13 @@ class VideoPlayer():
                     tm2=time.time()
                     if(tm2-tm1!=0):
                         fps=frames/(tm2-tm1)
-                    stdscr.clear()
+                    if (window_height,window_width)!=last_window_size:
+                        #First frame or resized terminal: clear() repaints the whole screen
+                        stdscr.clear()
+                        last_window_size=(window_height,window_width)
+                    else:
+                        #erase() lets curses send only the characters that changed
+                        stdscr.erase()
                     image=frame
                     gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
                     resized_img=resize_img(gray,window_height,window_width)
@@ -51,8 +58,9 @@ class VideoPlayer():
                     j=display_y_start
                     stdscr.addstr(0,window_width-len("[H]ome")-2,"[H]ome")
                     for row in ascii_art:
-                        for i in range(display_x_start,len(row)+display_x_start):
-                            stdscr.addstr(j,i,row[i-display_x_start])
+                        if row:
+                            #One call per row instead of one per character
+                            stdscr.addstr(j,display_x_start,row)
                         j+=1
                     current_time=time.time()
                     elapsed_time=current_time-start_time
