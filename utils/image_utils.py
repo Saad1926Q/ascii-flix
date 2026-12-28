@@ -41,14 +41,17 @@ def pixel_to_char(pixel_intensity,mode):
         else:
              return CHARACTER_FILLED[index]
 
+#The character for every possible pixel value, so a whole image is converted in one step
+LOOKUP_NORMAL=np.array([pixel_to_char(i,"normal") for i in range(256)])
+LOOKUP_FILLED=np.array([pixel_to_char(i,"filled") for i in range(256)])
+
 def img_to_ascii(image,mode):
-    output=""
-    for row in image:
-        for pixel_intensity in row:
-            output+=pixel_to_char(pixel_intensity,mode)
-        output+="\n"
-    
-    output_list=list(output.split("\n"))
+    if mode=="normal":
+        lookup=LOOKUP_NORMAL
+    else:
+        lookup=LOOKUP_FILLED
+    output_list=["".join(row) for row in lookup[image].tolist()]
+    output_list.append("") #the list has always ended with one empty row
     return output_list
 
 def get_img_from_url(url,color):
