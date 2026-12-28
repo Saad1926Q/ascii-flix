@@ -52,9 +52,16 @@ def img_to_ascii(image,mode):
     return output_list
 
 def get_img_from_url(url,color):
-    response = requests.get(url)
+    #Returns None when the image cannot be downloaded or decoded
+    try:
+        response = requests.get(url,timeout=5)
+        response.raise_for_status()
+    except requests.RequestException:
+        return None
     image_data = response.content
     image_array = np.frombuffer(image_data, np.uint8)
+    if image_array.size==0:
+        return None
     if color==1:
         image = cv2.imdecode(image_array,cv2.IMREAD_COLOR)
     else:
