@@ -3,3 +3,5 @@ pygame
 windows-curses
 opencv-python
 rich
+requests
+numpy
