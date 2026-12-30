@@ -46,11 +46,10 @@ class HomeScreen:
 
         for row in ascii_art:
             for j in range(0,len(row)):
-                text=rich.text.Text(row[j])
-                text.stylize(f"rgb({resized_img_colored[i][j][2]},{resized_img_colored[i][j][1]},{resized_img_colored[i][j][0]})")
-                self.logo+=text
+                #append adds to the text in place, += copied the whole logo for every character
+                self.logo.append(row[j],style=f"rgb({resized_img_colored[i][j][2]},{resized_img_colored[i][j][1]},{resized_img_colored[i][j][0]})")
             i+=1
-            self.logo+=rich.text.Text("\n")
+            self.logo.append("\n")
         
     def display_home_screen(self,video_player):
         while self.active==True:
