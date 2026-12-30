@@ -1,5 +1,9 @@
 from curses import wrapper
-from moviepy.editor import VideoFileClip
+try:
+    from moviepy import VideoFileClip
+except ImportError:
+    #moviepy older than 2.0 only has it in moviepy.editor
+    from moviepy.editor import VideoFileClip
 import pygame
 import time
 import cv2

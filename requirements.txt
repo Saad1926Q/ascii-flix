@@ -3,3 +3,5 @@ pygame
 windows-curses; sys_platform == "win32"
 opencv-python
 rich
+requests
+numpy
