@@ -1,5 +1,5 @@
 moviepy
 pygame
-windows-curses
+windows-curses; sys_platform == "win32"
 opencv-python
 rich
